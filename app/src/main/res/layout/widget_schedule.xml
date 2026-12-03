@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_bg"
+    android:orientation="vertical"
+    android:paddingLeft="12dp"
+    android:paddingRight="12dp"
+    android:paddingTop="8dp"
+    android:paddingBottom="8dp">
+
+    <!-- Шапка: Заголовок и Дата -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:layout_marginBottom="4dp">
+
+        <TextView
+            android:id="@+id/tv_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="Расписание · 9-А"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tv_date"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="Четверг, 3 дек"
+            android:textColor="#8E8E93"
+            android:textSize="10sp" />
+    </LinearLayout>
+
+    <!-- Основное тело: 2 колонки -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="horizontal">
+
+        <!-- ЛЕВАЯ КОЛОНКА: 8 строк уроков -->
+        <LinearLayout
+            android:id="@+id/left_col"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1.58"
+            android:orientation="vertical"
+            android:paddingRight="6dp">
+
+            <TextView android:id="@+id/lesson_1" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:gravity="center_vertical" android:maxLines="1" android:ellipsize="end" android:textColor="#FFFFFF" android:textSize="9.5sp" android:fontFeatureSettings="tnum" />
+            <TextView android:id="@+id/lesson_2" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:gravity="center_vertical" android:maxLines="1" android:ellipsize="end" android:textColor="#FFFFFF" android:textSize="9.5sp" android:fontFeatureSettings="tnum" />
+            <TextView android:id="@+id/lesson_3" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:gravity="center_vertical" android:maxLines="1" android:ellipsize="end" android:textColor="#FFFFFF" android:textSize="9.5sp" android:fontFeatureSettings="tnum" />
+            <TextView android:id="@+id/lesson_4" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:gravity="center_vertical" android:maxLines="1" android:ellipsize="end" android:textColor="#FFFFFF" android:textSize="9.5sp" android:fontFeatureSettings="tnum" />
+            <TextView android:id="@+id/lesson_5" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:gravity="center_vertical" android:maxLines="1" android:ellipsize="end" android:textColor="#FFFFFF" android:textSize="9.5sp" android:fontFeatureSettings="tnum" />
+            <TextView android:id="@+id/lesson_6" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:gravity="center_vertical" android:maxLines="1" android:ellipsize="end" android:textColor="#FFFFFF" android:textSize="9.5sp" android:fontFeatureSettings="tnum" />
+            <TextView android:id="@+id/lesson_7" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:gravity="center_vertical" android:maxLines="1" android:ellipsize="end" android:textColor="#FFFFFF" android:textSize="9.5sp" android:fontFeatureSettings="tnum" />
+            <TextView android:id="@+id/lesson_8" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:gravity="center_vertical" android:maxLines="1" android:ellipsize="end" android:textColor="#FFFFFF" android:textSize="9.5sp" android:fontFeatureSettings="tnum" />
+
+            <TextView
+                android:id="@+id/tv_day_footer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:text="Уроки: 08:30–15:15"
+                android:textColor="#787880"
+                android:textSize="8.5sp"
+                android:fontFeatureSettings="tnum" />
+        </LinearLayout>
+
+        <!-- Вертикальный разделитель -->
+        <TextView
+            android:layout_width="1dp"
+            android:layout_height="match_parent"
+            android:background="#26FFFFFF" />
+
+        <!-- ПРАВАЯ КОЛОНКА: МСК и Таймеры (тап обновляет виджет) -->
+        <LinearLayout
+            android:id="@+id/right_col"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="top"
+            android:orientation="vertical"
+            android:paddingLeft="8dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:maxLines="1"
+                android:text="Время МСК"
+                android:textColor="#8E8E93"
+                android:textSize="9sp" />
+
+            <TextClock
+                android:id="@+id/tc_moscow"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:format12Hour="HH:mm"
+                android:format24Hour="HH:mm"
+                android:timeZone="Europe/Moscow"
+                android:textColor="#FFFFFF"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:fontFeatureSettings="tnum"
+                android:includeFontPadding="false" />
+
+            <TextView
+                android:id="@+id/tv_status_top"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="География"
+                android:textColor="#FFFFFF"
+                android:textSize="9.5sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tv_status_big"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="24 мин"
+                android:textColor="#34C759"
+                android:textSize="17sp"
+                android:textStyle="bold"
+                android:fontFeatureSettings="tnum"
+                android:includeFontPadding="false" />
+
+            <TextView
+                android:id="@+id/tv_status_mid"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="Конец в 10:05 МСК"
+                android:textColor="#34C759"
+                android:textSize="8.5sp"
+                android:fontFeatureSettings="tnum" />
+
+            <TextView
+                android:id="@+id/tv_status_sub"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:ellipsize="end"
+                android:maxLines="2"
+                android:text="Конец: 24м · След.: 39м"
+                android:textColor="#AEAEB2"
+                android:textSize="8.5sp"
+                android:fontFeatureSettings="tnum" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>
